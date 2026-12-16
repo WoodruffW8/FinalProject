@@ -9,8 +9,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * Represents a course
- * course contains assignments, registered students and final scores
+ * Represents a course with assignments, registered students, and final scores
  */
 @Getter
 @Setter
@@ -29,7 +28,7 @@ public class Course {
     private static int nextId = 1;
 
     /**
-     * Creates a Course object
+     * Creates course with an automatically generated ID
      * @param courseName the name of the course
      * @param credits the number of credits
      * @param department the department of the course
@@ -67,15 +66,15 @@ public class Course {
 
     /**
      * Registers a student in the course
+     * and adds null scores for assignments and final score
      * @param student the student to register
-     * @return true if the student is registered, otherwise false
+     * @return true if registerd if not false
      */
     public boolean registerStudent(Student student) {
 
         if (registeredStudents.contains(student)) {
             return false;
         }
-
         registeredStudents.add(student);
 
         if (!student.getRegisteredCourses().contains(this)) {
@@ -85,15 +84,14 @@ public class Course {
         for (Assignment assignment : assignments) {
             assignment.getScores().add(null);
         }
-
         finalScores.add(null);
 
         return true;
     }
 
     /**
-     * Calculates the weighted average score for every student
-     * @return an array containing the final averages
+     * Calculates the weighted average for each student
+     * @return an array containing each student's average
      */
     public int[] calcStudentsAverage() {
 
@@ -114,12 +112,12 @@ public class Course {
 
             averages[i] = (int) Math.round(total);
         }
-
         return averages;
     }
 
     /**
      * Adds an assignment to the course
+     * and adds null scores for registered students
      * @param assignmentName the name of the assignment
      * @param weight the assignment weight
      * @return true after the assignment is added
@@ -131,14 +129,14 @@ public class Course {
         for (int i = 0; i < registeredStudents.size(); i++) {
             assignment.getScores().add(null);
         }
-
         assignments.add(assignment);
 
         return true;
     }
 
     /**
-     * Generates random scores for every assignment and calculates each student's final score
+     * Generates random assignment scores
+     * and calculates each student's final score
      */
     public void generateScores() {
 
@@ -179,19 +177,17 @@ public class Course {
 
             System.out.printf("%15s%n", finalScores.get(i));
         }
-
         System.out.printf("%20s", "Average");
 
         for (Assignment assignment : assignments) {
             System.out.printf("%15.0f", assignment.calcAssignmentAvg());
         }
-
         System.out.println();
     }
 
     /**
-     * Returns a simplified description of the course
-     * @return course ID, name, credits and department name
+     * Returns the course ID, name, credits, and department name
+     * @return simplified course information
      */
     public String toSimplifiedString() {
         return courseId + " - "
@@ -201,7 +197,7 @@ public class Course {
     }
 
     /**
-     * Returns a string representation of the course
+     * Returns all course information
      * @return course information
      */
     @Override
@@ -212,7 +208,6 @@ public class Course {
         for (Student student : registeredStudents) {
             students += student.toSimplifiedString() + "\n";
         }
-
         return "Course ID: " + courseId
                 + "\nCourse Name: " + courseName
                 + "\nCredits: " + credits

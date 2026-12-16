@@ -48,7 +48,6 @@ public class Assignment {
 
     /**
      * Calculates the average score of the assignment
-     *
      * @return the average score
      */
     public double calcAssignmentAvg() {
@@ -65,11 +64,9 @@ public class Assignment {
                 count++;
             }
         }
-
         if (count == 0) {
             return 0;
         }
-
         return (double) total / count;
     }
 
@@ -100,7 +97,6 @@ public class Assignment {
             } else {
                 score = random.nextInt(11) + 90;
             }
-
             scores.set(i, score);
         }
     }

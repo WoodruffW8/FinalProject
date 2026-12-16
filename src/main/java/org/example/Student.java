@@ -9,9 +9,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * Represents a student.
- * Each student has an automatically generated ID,
- * personal information, a department, and registered courses.
+ * Represents a student with personal information, a department, address, and registered courses
  */
 @Getter
 @Setter
@@ -28,8 +26,8 @@ public class Student {
     private static int nextId = 1;
 
     /**
-     * Creates a Student object with an automatically generated ID.
-     *
+     * Creates a student with an automatically generated ID
+     * and an empty list of registered courses
      * @param studentName the student's name
      * @param gender the student's gender
      * @param address the student's address
@@ -49,39 +47,34 @@ public class Student {
     }
 
     /**
-     * Registers the student in a course.
-     *
+     * Registers the student in a course
+     * and adds null scores for each assignment
      * @param course the course to register
-     * @return true if registration succeeds, otherwise false
+     * @return true if registered, otherwise false
      */
     public boolean registerCourse(Course course) {
-
         if (registeredCourses.contains(course)) {
             return false;
         }
-
         registeredCourses.add(course);
         course.getRegisteredStudents().add(this);
 
         for (Assignment assignment : course.getAssignments()) {
             assignment.getScores().add(null);
         }
-
         return true;
     }
 
     /**
-     * Drops a course from the student's registered courses.
-     *
+     * Drops a course from the student's registered courses
+     * and removes the student from the course
      * @param course the course to drop
-     * @return true if the course is dropped, otherwise false
+     * @return true if dropped, otherwise false
      */
     public boolean dropCourse(Course course) {
-
         if (!registeredCourses.contains(course)) {
             return false;
         }
-
         registeredCourses.remove(course);
         course.getRegisteredStudents().remove(this);
 
@@ -89,9 +82,8 @@ public class Student {
     }
 
     /**
-     * Returns a simplified description of the student.
-     *
-     * @return student ID, student name, and department name
+     * Returns the student ID, name, and department name
+     * @return simplified student information
      */
     public String toSimplifiedString() {
         return studentId + " - "
@@ -100,19 +92,16 @@ public class Student {
     }
 
     /**
-     * Returns a string representation of the student.
-     *
+     * Returns all student information and registered courses
      * @return student information
      */
     @Override
     public String toString() {
-
         String courses = "";
 
         for (Course course : registeredCourses) {
             courses += course.toSimplifiedString() + "\n";
         }
-
         return "Student ID: " + studentId
                 + "\nStudent Name: " + studentName
                 + "\nGender: " + gender
